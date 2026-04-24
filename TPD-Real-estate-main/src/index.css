@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+
+@theme {
+  /* The Property Decoder Brand Palette */
+  --color-primary: #B87333;       /* Warm Copper */
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1A1A1A;
+  --color-on-primary-container: #B87333;
+  --color-primary-fixed: #B87333;
+  --color-primary-fixed-dim: #a3652c;
+  
+  --color-background: #E8E4DC;    /* Pale Stone */
+  --color-on-background: #1A1A1A; /* Matte Black */
+  
+  --color-surface: #FFFFFF;       /* Pure White */
+  --color-on-surface: #1A1A1A;    /* Matte Black */
+  
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F9F9F9;
+  --color-surface-container: #E8E4DC; /* Pale Stone */
+  --color-surface-container-high: #D1CDC5;
+  --color-surface-container-highest: #8C8C8C; /* Concrete Grey */
+  
+  --color-surface-variant: #1A1A1A; /* Matte Black for dark panels */
+  --color-on-surface-variant: #8C8C8C; /* Concrete Grey */
+  --color-surface-dim: #E8E4DC;
+  
+  --color-secondary: #8C8C8C;     /* Concrete Grey */
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E8E4DC;
+  --color-on-secondary-container: #1A1A1A;
+  
+  --color-tertiary: #1A1A1A;      /* Matte Black as tertiary */
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #8C8C8C;
+  --color-on-tertiary-container: #1A1A1A;
+  
+  --color-outline: #8C8C8C;
+  --color-outline-variant: #D1CDC5;
+
+  /* Architectural Typography */
+  --font-headline: 'Montserrat', sans-serif;
+  --font-body: 'Lato', sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+
+  /* Structural / Sharp Geometry */
+  --border-radius-DEFAULT: 0px;
+  --border-radius-sm: 0px;
+  --border-radius-md: 0px;
+  --border-radius-lg: 0px;
+  --border-radius-xl: 0px;
+  --border-radius-2xl: 0px;
+  --border-radius-3xl: 0px;
+  --border-radius-full: 9999px; /* Only for avatars/circles */
+}
+
+@layer base {
+  body {
+    @apply font-body bg-background text-on-background antialiased;
+  }
+  h1, h2, h3, h4, h5, h6, .font-headline {
+    @apply font-headline;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--color-outline-variant);
+    backdrop-filter: blur(8px);
+  }
+  .card-shadow {
+    box-shadow: 8px 8px 0px 0px rgba(26,26,26,0.05); /* Architectural offset shadow */
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #B87333, #d99f6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .blueprint-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(140, 140, 140, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(140, 140, 140, 0.1) 1px, transparent 1px);
+  }
+  .blueprint-grid-dark {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+}
